@@ -1,0 +1,295 @@
+:root {
+    --mp-primary: #6d28d9;
+    --mp-primary-dark: #5b21b6;
+    --mp-secondary: #2563eb;
+    --mp-secondary-dark: #1d4ed8;
+    --mp-bg: #f8fafc;
+    --mp-surface: #ffffff;
+    --mp-text: #1e293b;
+    --mp-muted: #64748b;
+    --mp-border: #e2e8f0;
+    --mp-gradient: linear-gradient(135deg, #6d28d9 0%, #2563eb 100%);
+    --mp-gradient-soft: linear-gradient(135deg, rgba(109, 40, 217, 0.08) 0%, rgba(37, 99, 235, 0.08) 100%);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--mp-bg);
+    color: var(--mp-text);
+}
+
+.mp-gradient-bg {
+    background: var(--mp-gradient);
+}
+
+.mp-gradient-soft {
+    background: var(--mp-gradient-soft);
+}
+
+.mp-text-gradient {
+    background: var(--mp-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-mp-primary {
+    background: var(--mp-gradient);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-mp-primary:hover,
+.btn-mp-primary:focus {
+    color: #fff;
+    opacity: 0.95;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(109, 40, 217, 0.25);
+}
+
+.btn-mp-outline {
+    border: 1.5px solid var(--mp-primary);
+    color: var(--mp-primary);
+    background: #fff;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    transition: all 0.18s ease;
+}
+
+.btn-mp-outline:hover {
+    background: var(--mp-primary);
+    color: #fff;
+}
+
+.mp-card {
+    background: var(--mp-surface);
+    border: 1px solid var(--mp-border);
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mp-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(109, 40, 217, 0.10);
+}
+
+.mp-navbar {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--mp-border);
+}
+
+.mp-brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 0.75rem;
+    background: var(--mp-gradient);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.mp-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(109, 40, 217, 0.25);
+}
+
+.mp-avatar-lg {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(109, 40, 217, 0.25);
+}
+
+.mp-avatar-placeholder {
+    background: var(--mp-gradient);
+    color: #fff;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.mp-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+/* Admin Sidebar */
+.mp-admin-wrapper {
+    min-height: 100vh;
+    display: flex;
+}
+
+.mp-admin-sidebar {
+    width: 265px;
+    background: #ffffff;
+    border-right: 1px solid var(--mp-border);
+    flex-shrink: 0;
+}
+
+.mp-admin-nav .nav-link {
+    color: #475569;
+    font-weight: 500;
+    padding: 0.7rem 1rem;
+    border-radius: 0.75rem;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: all 0.16s ease;
+}
+
+.mp-admin-nav .nav-link:hover {
+    background: var(--mp-gradient-soft);
+    color: var(--mp-primary);
+}
+
+.mp-admin-nav .nav-link.active {
+    background: var(--mp-gradient);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.22);
+}
+
+.mp-admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--mp-primary);
+    box-shadow: 0 0 0 0.2rem rgba(109, 40, 217, 0.15);
+}
+
+/* Storefront Homepage & Catalog */
+.mp-hero-card {
+    background: linear-gradient(125deg, #4c1d95 0%, #6d28d9 48%, #2563eb 100%);
+    border-radius: 1.5rem;
+    color: #ffffff;
+    overflow: hidden;
+    position: relative;
+}
+
+.mp-hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+.mp-category-tile {
+    background: #ffffff;
+    border: 1px solid var(--mp-border);
+    border-radius: 1rem;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--mp-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.mp-category-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(109, 40, 217, 0.35);
+    box-shadow: 0 10px 24px rgba(109, 40, 217, 0.12);
+    color: var(--mp-primary);
+}
+
+.mp-category-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 0.9rem;
+    background: var(--mp-gradient-soft);
+    color: var(--mp-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 0.65rem;
+}
+
+.mp-product-card {
+    background: #ffffff;
+    border: 1px solid var(--mp-border);
+    border-radius: 1.1rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mp-product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(109, 40, 217, 0.3);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.10);
+}
+
+.mp-product-thumb {
+    height: 190px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mp-product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.mp-product-card:hover .mp-product-thumb img {
+    transform: scale(1.04);
+}
+
+.mp-thumb-physical {
+    background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 100%);
+    color: #5b21b6;
+}
+
+.mp-thumb-digital {
+    background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+    color: #1d4ed8;
+}
+
+.mp-type-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+.mp-search-input {
+    border-radius: 999px;
+    padding-left: 1.1rem;
+    padding-right: 3rem;
+}
+
+.mp-star {
+    color: #f59e0b;
+}

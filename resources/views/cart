@@ -1,0 +1,241 @@
+
+@extends('layouts.app')
+
+@section('content')
+<style>
+    .cart-page {
+        max-width: 1100px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    .cart-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #252525;
+    }
+
+    .cart-card {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+
+    .cart-product {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .cart-product h3 {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .cart-muted {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .cart-price {
+        color: #e85d8e;
+        font-weight: 700;
+    }
+
+    .cart-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .cart-actions input {
+        width: 75px;
+        padding: 9px;
+        border: 1px solid #ddd;
+        border-radius: 7px;
+    }
+
+    .cart-btn {
+        border: none;
+        border-radius: 7px;
+        padding: 10px 15px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 14px;
+    }
+
+    .btn-update {
+        background: #eee;
+        color: #333;
+    }
+
+    .btn-delete {
+        background: #ffe5e5;
+        color: #d33;
+    }
+
+    .cart-summary {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 22px;
+        margin-top: 20px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 13px;
+        gap: 15px;
+    }
+
+    .summary-total {
+        font-size: 20px;
+        font-weight: 700;
+        color: #e85d8e;
+    }
+
+    .btn-checkout {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: #e85d8e;
+        color: white;
+        padding: 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 20px;
+    }
+
+    .cart-empty {
+        text-align: center;
+        padding: 45px 15px;
+        background: white;
+        border-radius: 12px;
+    }
+</style>
+
+<div class="cart-page">
+    <h1 class="cart-title">Keranjang Belanja</h1>
+
+    @if(session('success'))
+        <div class="cart-card" style="color: green;">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="cart-card" style="color: #d33;">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if(count($summary['items']) > 0)
+
+        @foreach($summary['items'] as $item)
+            <div class="cart-card">
+                <div class="cart-product">
+
+                    <div>
+                        <h3>{{ $item['cart_item']->product->name }}</h3>
+
+                        <p class="cart-muted">
+                            {{ $item['fulfillment_label'] }}
+                        </p>
+
+                        <p class="cart-price">
+                            {{ $item['formatted_price'] }}
+                        </p>
+
+                        <p class="cart-muted">
+                            Subtotal: {{ $item['formatted_subtotal'] }}
+                        </p>
+                    </div>
+
+                    <div class="cart-actions">
+                        <form action="{{ route('cart.update', $item['cart_item']->id) }}"
+                              method="POST">
+                            @csrf
+                            @method('PATCH')
+
+                            <input type="number"
+                                   name="quantity"
+                                   value="{{ $item['quantity'] }}"
+                                   min="1"
+                                   max="99"
+                                   required>
+
+                            <button type="submit" class="cart-btn btn-update">
+                                Perbarui
+                            </button>
+                        </form>
+
+                        <form action="{{ route('cart.destroy', $item['cart_item']->id) }}"
+                              method="POST"
+                              onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="cart-btn btn-delete">
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        @endforeach
+
+        <div class="cart-summary">
+            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 20px;">
+                Ringkasan Belanja
+            </h3>
+
+            <div class="summary-row">
+                <span>Subtotal Produk</span>
+                <span>{{ $summary['formatted_subtotal'] }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Biaya Pengiriman</span>
+                <span>{{ $summary['formatted_shipping_cost'] }}</span>
+            </div>
+
+            <hr style="margin: 15px 0;">
+
+            <div class="summary-row summary-total">
+                <span>Total Pembayaran</span>
+                <span>{{ $summary['formatted_total_amount'] }}</span>
+            </div>
+
+            <a href="{{ route('checkout.index') }}" class="btn-checkout">
+                Lanjut ke Checkout
+            </a>
+        </div>
+
+    @else
+        <div class="cart-empty">
+            <h3 style="font-size: 20px; font-weight: 700;">
+                Keranjang masih kosong
+            </h3>
+
+            <p class="cart-muted" style="margin: 10px 0 20px;">
+                Yuk, cari produk yang kamu inginkan!
+            </p>
+
+            <a href="{{ route('products.index') }}" class="btn-checkout">
+                Mulai Belanja
+            </a>
+        </div>
+    @endif
+</div>
+@endsection
