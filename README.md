@@ -209,4 +209,5 @@ HALAMAN BERANDA
 <img width="944" height="451" alt="Screenshot 2026-12-16 151704" src="https://github.com/user-attachments/assets/6268d7db-1a70-4a5c-ab5b-f299f5d5f289" />
 
 HALAMAN DASHBOARD ADMINISTRATOR
-![Uploading Screenshot 2026-12-16 151616.png…]()
+<img width="949" height="419" alt="Screenshot 2026-12-16 151616" src="https://github.com/user-attachments/assets/3301bed7-cff5-4834-be6b-8db0b24b891a" />
+
